@@ -26,7 +26,8 @@
     chart: '<path d="M5 20V11M11 20V6M17 20v-6"/><path d="M3.5 20h17"/>',
     sheet: '<path d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8Z"/><path d="M14 3v5h5"/><path d="M12.7 11.3 10 15.6h3.2l-.8 4 3.1-4.8h-3.1Z"/>',
     bell: '<path d="M18 16.2V11a6 6 0 1 0-12 0v5.2L4.6 18h14.8Z"/><path d="M10 21h4"/>',
-    box: '<path d="M3.5 7.5 12 3.4l8.5 4.1v9L12 20.6 3.5 16.5Z"/><path d="M3.5 7.5 12 11.6l8.5-4.1M12 11.6v9"/>'
+    box: '<path d="M3.5 7.5 12 3.4l8.5 4.1v9L12 20.6 3.5 16.5Z"/><path d="M3.5 7.5 12 11.6l8.5-4.1M12 11.6v9"/>',
+    glass: '<rect x="4" y="4" width="16" height="16" rx="4.6"/><path d="M9 8.4c1.7-1 3.6-.5 4.7.7"/>'
   };
   function svg(k) {
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" ' +
@@ -425,7 +426,7 @@
       if (sub === 1) {
         return head + subbar +
           '<div class="al-group-title">系统通知</div>' +
-          notice('系统', 'grey', '新版本 V1.6.7 已发布', '09-25', '本次更新新增积分商城、灵动岛学习计时，平板端全面适配奶油风主题，建议全员升级。') +
+          notice('系统', 'grey', '新版本 V1.7.0 已发布', '11-08', '本次更新带来液态玻璃质感全面焕新：导航、灵动岛、卡片与弹窗换上通透果冻玻璃，弹窗卷开卷回、悬浮菜单顺手，启动更快、安装包更轻，建议升级。') +
           '<div class="al-group-title">学习通知</div>' +
           notice('学习', 'blue', '本周学习任务已更新', '09:15', '本周数学新增 3 个视频任务，完成后学习时长将同步到教师端。');
       }
@@ -576,7 +577,7 @@
           '<div class="al-notcard">' +
             noticeSec('系统通知', '2', [
               { t: '期中测评安排', time: '14:02', u: true },
-              { t: '新版本 V1.6.7 已发布', time: '09-25', u: false }
+              { t: '新版本 V1.7.0 已发布', time: '11-08', u: false }
             ]) +
             '<div class="al-notdiv"></div>' +
             noticeSec('学习通知', '3', [
@@ -723,7 +724,7 @@
           '<div class="al-notcard">' +
             noticeSec('系统通知', '2', [
               { t: '期中测评安排', time: '14:02', u: true },
-              { t: '新版本 V1.6.7 已发布', time: '09-25', u: false }
+              { t: '新版本 V1.7.0 已发布', time: '11-08', u: false }
             ]) +
             '<div class="al-notdiv"></div>' +
             noticeSec('学习通知', '3', [
