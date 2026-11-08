@@ -2004,13 +2004,22 @@
         ink.style.left = a.offsetLeft + 'px';
         ink.style.width = a.offsetWidth + 'px';
       }
-      /* 悬停不再移动滑块：仅由 CSS 负责文字轻微放大反馈；
-         点击锚点后立即移动滑块，随后交给滚动联动维护 */
+      /* 悬停不再移动滑块：仅由 CSS 负责文字轻微放大反馈。
+         点击后滑块立即就位并"上锁"——锚点平滑滚动途中滚动联动不回写，
+         避免滑块跟随中间区块来回跳；滚到目标区(或 1.5s 兜底)自动解锁。 */
+      var inkLock = null;
+      var inkLockTimer = null;
+      function lockInk(secId) {
+        inkLock = secId || null;
+        clearTimeout(inkLockTimer);
+        inkLockTimer = setTimeout(function () { inkLock = null; }, 1500);
+      }
       $$('a', links).forEach(function (a) {
         a.addEventListener('click', function () {
           $$('a', links).forEach(function (x) { x.classList.remove('is-on'); });
           a.classList.add('is-on');
           moveInk(a);
+          lockInk((a.getAttribute('href') || '').slice(1));
         });
       });
 
@@ -2021,6 +2030,12 @@
         for (var i = 0; i < secs.length; i++) {
           var t = secTops[secs[i]];
           if (t != null && y >= t - 200) cur = secs[i];
+        }
+        /* 点击锁定期间：滚动联动不回写 is-on/滑块（锚点滚动途中不跟着跳）；
+           滚到目标区块即解锁，恢复正常滚动联动 */
+        if (inkLock) {
+          if (cur === inkLock) { inkLock = null; clearTimeout(inkLockTimer); }
+          else return;
         }
         /* 只在跨区时改 class */
         if (cur !== curSec) {
