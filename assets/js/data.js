@@ -543,6 +543,6 @@ window.ZDXT = (function () {
     tech: TECH,
     roles: ROLES,
     version: '1.7.0',
-    size: '70.5 MB'
+    size: '70.7 MB'
   };
 })();
