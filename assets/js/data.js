@@ -542,7 +542,7 @@ window.ZDXT = (function () {
     matrix: MATRIX,
     tech: TECH,
     roles: ROLES,
-    version: '1.7.0',
-    size: '70.7 MB'
+    version: '1.8.5',
+    size: '98.2 MB'
   };
 })();
