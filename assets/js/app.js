@@ -426,7 +426,7 @@
       if (sub === 1) {
         return head + subbar +
           '<div class="al-group-title">系统通知</div>' +
-          notice('系统', 'grey', '新版本 V1.7.0 已发布', '11-08', '本次更新带来液态玻璃质感全面焕新：导航、灵动岛、卡片与弹窗换上通透果冻玻璃，弹窗卷开卷回、悬浮菜单顺手，启动更快、安装包更轻，建议升级。') +
+          notice('系统', 'grey', 'V1.8.5 正式版已发布', '12-25', 'AI 对话切换 Agnes 3.0 Flash 国内线路，语音输入改为端侧 SenseVoice 本地识别，生图底层重做不再泄露内部调用指令；试卷详情「问 AI」默认深度解答，管理员端与灵动岛体验同步打磨，建议升级。') +
           '<div class="al-group-title">学习通知</div>' +
           notice('学习', 'blue', '本周学习任务已更新', '09:15', '本周数学新增 3 个视频任务，完成后学习时长将同步到教师端。');
       }
@@ -577,7 +577,7 @@
           '<div class="al-notcard">' +
             noticeSec('系统通知', '2', [
               { t: '期中测评安排', time: '14:02', u: true },
-              { t: '新版本 V1.7.0 已发布', time: '11-08', u: false }
+              { t: 'V1.8.5 正式版已发布', time: '12-25', u: false }
             ]) +
             '<div class="al-notdiv"></div>' +
             noticeSec('学习通知', '3', [
@@ -724,7 +724,7 @@
           '<div class="al-notcard">' +
             noticeSec('系统通知', '2', [
               { t: '期中测评安排', time: '14:02', u: true },
-              { t: '新版本 V1.7.0 已发布', time: '11-08', u: false }
+              { t: 'V1.8.5 正式版已发布', time: '12-25', u: false }
             ]) +
             '<div class="al-notdiv"></div>' +
             noticeSec('学习通知', '3', [
@@ -1237,7 +1237,7 @@
           '先算判别式 Δ = b²−4ac：Δ &gt; 0 两个不等实根，Δ = 0 两个相等实根，Δ &lt; 0 无实根。'
       }
     ];
-    var WELCOME = '你好！我是智答星途 AI 助手（Qwen3.5-4B · 深度思考）。题目、图片、生成图都能聊，开启深度思考会展示完整推理过程～';
+    var WELCOME = '你好！我是智答星途 AI 助手（Agnes 3.0 Flash · 深度思考）。题目、图片、生成图都能聊，开启深度思考会展示完整推理过程～';
 
     /* ---------- 构建 ---------- */
     function build() {
@@ -1262,7 +1262,7 @@
         '<div class="view" data-view="ai"><div class="al-ai">' +
           '<div class="al-ai__bar">' +
             '<button class="al-ai__back" data-act="back-app">←</button>' +
-            '<div class="al-ai__title">AI 助手<small>Qwen3.5-4B</small></div>' +
+            '<div class="al-ai__title">AI 助手<small>Agnes 3.0 Flash</small></div>' +
             '<button class="al-ai__menu" data-act="todo" data-label="清空记录 / 关于助手">☰</button>' +
           '</div>' +
           '<div class="al-chat" data-node="chat"></div>' +
