@@ -426,7 +426,7 @@
       if (sub === 1) {
         return head + subbar +
           '<div class="al-group-title">系统通知</div>' +
-          notice('系统', 'grey', 'V1.8.5 正式版已发布', '12-25', 'AI 对话切换 Agnes 3.0 Flash 国内线路，语音输入改为端侧 SenseVoice 本地识别，生图底层重做不再泄露内部调用指令；试卷详情「问 AI」默认深度解答，管理员端与灵动岛体验同步打磨，建议升级。') +
+          notice('系统', 'grey', 'V1.8.6 正式版已发布', '12-25', '答题须全部答完方可交卷，未答完弹窗列出题号；全端骨架占位与卡片对齐并依次入场；更新安装后自动清理旧安装包，每次下载强制拉取最新版本，建议升级。') +
           '<div class="al-group-title">学习通知</div>' +
           notice('学习', 'blue', '本周学习任务已更新', '09:15', '本周数学新增 3 个视频任务，完成后学习时长将同步到教师端。');
       }
@@ -577,7 +577,7 @@
           '<div class="al-notcard">' +
             noticeSec('系统通知', '2', [
               { t: '期中测评安排', time: '14:02', u: true },
-              { t: 'V1.8.5 正式版已发布', time: '12-25', u: false }
+              { t: 'V1.8.6 正式版已发布', time: '12-25', u: false }
             ]) +
             '<div class="al-notdiv"></div>' +
             noticeSec('学习通知', '3', [
@@ -724,7 +724,7 @@
           '<div class="al-notcard">' +
             noticeSec('系统通知', '2', [
               { t: '期中测评安排', time: '14:02', u: true },
-              { t: 'V1.8.5 正式版已发布', time: '12-25', u: false }
+              { t: 'V1.8.6 正式版已发布', time: '12-25', u: false }
             ]) +
             '<div class="al-notdiv"></div>' +
             noticeSec('学习通知', '3', [
@@ -1698,6 +1698,15 @@
       if (act === 'prev') { if (st.exam.idx > 0) { st.exam.idx--; renderExam(); } return; }
       if (act === 'next') { if (st.exam.idx < EXAM.qs.length - 1) { st.exam.idx++; renderExam(); } return; }
       if (act === 'submit') {
+        /* 真机：手动交卷须全部答完，未答完弹窗列出未答题号并阻止交卷 */
+        var missing = [];
+        for (var qi = 0; qi < EXAM.qs.length; qi++) {
+          if (st.exam.ans[qi] === undefined || st.exam.ans[qi] === null) missing.push(qi + 1);
+        }
+        if (missing.length) {
+          toast('还有第 ' + missing.join('、') + ' 题未作答，请全部答完后再交卷');
+          return;
+        }
         /* 真机：交卷 → Toast「交卷成功」→ 返回试卷列表（不展示成绩页） */
         clearInterval(st.exam.timer);
         st.exam.done = false; st.exam.idx = 0; st.exam.ans = {};
